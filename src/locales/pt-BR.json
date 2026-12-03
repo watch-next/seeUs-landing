@@ -46,27 +46,27 @@
     "items": {
       "discovery": {
         "title": "Descoberta Inteligente",
-        "description": "Receba recomendações personalizadas de filmes e séries baseadas no seu histórico e preferências."
+        "description": "Recomendações personalizadas"
       },
       "tracking": {
         "title": "Acompanhamento Unificado",
-        "description": "Acompanhe filmes e séries no Netflix, Prime Video, Disney+, Hulu e todos seus serviços de streaming."
+        "description": "Acompanhe seu histórico nos serviços suportados"
       },
       "social": {
         "title": "Lista Social",
-        "description": "Crie e compartilhe listas de filmes e séries com amigos. Organize sua próxima maratona juntos."
+        "description": "Crie e compartilhe listas com amigos"
       },
       "calendar": {
         "title": "Calendário de Lançamentos",
-        "description": "Nunca perca uma estreia. Receba alertas de novas temporadas, filmes e séries."
+        "description": "Fique por dentro de lançamentos e estreias"
       },
       "ratings": {
         "title": "Avaliações Inteligentes",
-        "description": "Compare notas do IMDb, Rotten Tomatoes e Metacritic em uma visão unificada."
+        "description": "Compare avaliações"
       },
       "offline": {
         "title": "Modo Offline",
-        "description": "Navegue pela sua biblioteca de filmes e gerencie sua watchlist mesmo sem internet."
+        "description": "Acesso à sua biblioteca sem internet"
       }
     }
   },
