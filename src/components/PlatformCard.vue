@@ -38,6 +38,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { platforms } from '@/data/platforms'
+import { resolveDownloadUrl } from '@/services/downloads'
 
 const { t } = useI18n()
 
@@ -48,9 +49,15 @@ const props = defineProps<{
   staggerIndex?: number
 }>()
 
-// Find platform config from centralized data
+// Find platform config from centralized data, resolving URL via shared helper
+// (VITE_DOWNLOAD_* env var takes priority over platforms.ts fallback)
 const platformConfig = computed(() => {
-  return platforms.find(p => p.id === props.id)
+  const base = platforms.find(p => p.id === props.id)
+  if (!base) return undefined
+  return {
+    ...base,
+    url: resolveDownloadUrl(props.id),
+  }
 })
 
 const { el: cardRef } = useScrollReveal()
