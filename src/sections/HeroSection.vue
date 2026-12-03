@@ -3,11 +3,6 @@
     <div class="hero__bg gradient-flow-bg"></div>
     <div class="hero__glow glow-behind"></div>
 
-    <!-- Banner no topo do Hero, acima do conteúdo -->
-    <div class="hero__ad">
-      <AdsterraBanner />
-    </div>
-
     <div class="container hero__inner">
       <div ref="heroReveal" class="hero__content reveal">
         <h1 class="hero__headline" v-html="hero.headline.replace('\n', '<br />')"></h1>
@@ -48,7 +43,6 @@ import { useScrollReveal } from '@/composables/useScrollReveal'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { joinWaitlist } from '@/services/waitlist'
 import { trackEvent, trackHeroCta } from '@/services/analytics'
-import AdsterraBanner from '@/components/ads/AdsterraBanner.vue'
 
 const { t } = useI18n()
 
@@ -228,24 +222,6 @@ onMounted(() => {
     display: flex;
     gap: $space-4;
     flex-wrap: wrap;
-  }
-
-  &__ad {
-    position: relative;
-    z-index: 2;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 100%;
-    margin-bottom: $space-8;
-    padding-inline: $space-4;
-
-    @media (max-width: 639px) {
-      margin-bottom: $space-6;
-      padding-inline: $space-2;
-    }
   }
 
   &__cta {
