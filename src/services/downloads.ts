@@ -1,6 +1,4 @@
 import { trackEvent, trackDownload } from './analytics'
-import { platforms } from '@/data/platforms'
-import { platforms } from '@/data/platforms'
 
 export interface DownloadConfig {
   web?: string
@@ -28,32 +26,58 @@ export function trackAndDownload(
 }
 
 /**
- * Resolves a download URL for a platform.
- * Priority: VITE_DOWNLOAD_* env var > platforms.ts fallback URL.
- * Missing platform entries resolve to undefined without throwing.
+ * Resolves a download URL for a platform from explicit env vars only.
+ * Windows always resolves to undefined — it never has an active download link.
+ * Missing env vars return undefined without falling back to hardcoded URLs.
  */
 export function resolveDownloadUrl(platformId: string): string | undefined {
-  const envKey = `VITE_DOWNLOAD_${platformId.toUpperCase()}` as
-    | 'VITE_DOWNLOAD_WEB'
-    | 'VITE_DOWNLOAD_ANDROID'
-    | 'VITE_DOWNLOAD_WINDOWS'
-    | 'VITE_DOWNLOAD_MACOS'
-  const envUrl = import.meta.env[envKey]
-  if (envUrl && envUrl.trim() !== '') {
-    return envUrl
+  switch (platformId) {
+    case 'web':
+      return downloadWebUrl()
+    case 'android':
+      return downloadAndroidUrl()
+    case 'windows':
+    case 'macos':
+    default:
+      return undefined
   }
-  return platforms.find((p) => p.id === platformId)?.url
+}
+
+/** Reads VITE_DOWNLOAD_WEB env var directly. Warns in dev if missing. */
+function downloadWebUrl(): string | undefined {
+  const url = import.meta.env.VITE_DOWNLOAD_WEB
+  if (!url || url.trim() === '') {
+    if (import.meta.env.DEV) {
+      console.warn('[Downloads] VITE_DOWNLOAD_WEB env var is missing — Web CTA will not be active')
+    }
+    return undefined
+  }
+  return url.trim()
+}
+
+/** Reads VITE_DOWNLOAD_ANDROID env var directly. Warns in dev if missing. */
+function downloadAndroidUrl(): string | undefined {
+  const url = import.meta.env.VITE_DOWNLOAD_ANDROID
+  if (!url || url.trim() === '') {
+    if (import.meta.env.DEV) {
+      console.warn(
+        '[Downloads] VITE_DOWNLOAD_ANDROID env var is missing — Android CTA will not be active'
+      )
+    }
+    return undefined
+  }
+  return url.trim()
 }
 
 /**
- * Loads Web and Android download URLs from the centralized platform configuration.
+ * Loads Web and Android download URLs from env vars.
  * Returns the config shape expected by MoviePage.vue and TvShow.vue watch dialogs.
- * Missing platform entries resolve to undefined without throwing.
+ * Missing env vars resolve to undefined without throwing.
  */
 export async function loadDownloadConfig(): Promise<DownloadConfig> {
   return {
-    web: resolveDownloadUrl('web'),
-    android: resolveDownloadUrl('android'),
+    web: downloadWebUrl(),
+    android: downloadAndroidUrl(),
   }
 }
 
