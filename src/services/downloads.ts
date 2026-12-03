@@ -1,5 +1,6 @@
 import { trackEvent, trackDownload } from './analytics'
 import { platforms } from '@/data/platforms'
+import { platforms } from '@/data/platforms'
 
 export interface DownloadConfig {
   web?: string
@@ -55,3 +56,4 @@ export async function loadDownloadConfig(): Promise<DownloadConfig> {
     android: resolveDownloadUrl('android'),
   }
 }
+
