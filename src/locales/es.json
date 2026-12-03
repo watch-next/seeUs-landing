@@ -47,133 +47,62 @@
     "signup": "Registrar",
     "signInWithGoogle": "Entrar com Google",
     "signInWithFacebook": "Entrar com Facebook",
-    "profile": "Perfil",
-    "logout": "Sair",
-    "welcomeBack": "Bem-vindo de volta",
-    "accountCreated": "Conta criada com sucesso"
+    "signInWithApple": "Entrar com Apple",
+    "resetPassword": "Redefinir senha",
+    "forgotPassword": "Esqueceu a senha",
+    "terms": "Termos de uso",
+    "privacy": "Política de privacidade"
   },
-  "premium": {
-    "title": "Premium",
-    "subtitle": "Assinatura mensal",
-    "free": "Experimente de graça",
-    "freeDescription": "Cadastre-se e aproveite 7 dias gratuitos",
-    "plans": {
-      "monthly": "Mensal",
-      "annual": "Anual",
-      "monthlyPrice": "R$ 9,90/mês",
-      "annualPrice": "R$ 99,90/ano (economize R$ 18,90 = R$ 8,33/mês)",
-      "subscribe": "Assinar",
-      "subscribeDescription": "Comece agora e ganhe seu primeiro mês de desconto",
-      "freeTrial": "7 dias grátis",
-      "freeTrialDescription": "Sem compromisso, cancelar a qualquer momento"
-    },
-    "checkout": {
-      "title": "Finalizar assinatura",
-      "description": "Escolha o plano que desejar e complete o pagamento",
-      "premiumAnnual": "Assinatura anual",
-      "premiumMonthly": "Assinatura mensal",
-      "total": "Total",
-      "payNow": "Pagar agora",
-      "paymentError": "Erro no pagamento",
-      "paymentErrorDescription": "Não conseguimos processar seu pagamento. Tente novamente."
-    },
-    "status": {
-      "free": "Plano gratuito",
-      "monthly": "Plano mensal",
-      "annual": "Plano anual",
-      "canceled": "Plano cancelado",
-      "canceledDescription": "Sua assinatura foi cancelada. Você continua com acesso ao plano gratuito até o fim do período pago."
-    }
+  "hero": {
+    "headline": "Todas suas películas y series en un solo lugar.",
+    "subtitle": "Descubre qué ver, organiza tus listas, sigue los próximos estrenos y comparte tus experiencias. Todo en una sola plataforma.",
+    "ctaPrimary": "Comenzar Gratuitamente",
+    "ctaSecondary": "Descubre las funciones",
+    "emailPlaceholder": "Tu correo electrónico",
+    "submitBtn": "Participar Ahora",
+    "submittedLabel": "Inscrito",
+    "successMessage": "Gracias por unirte a la lista de espera!",
+    "androidBadge": "Próximamente para Android",
+    "androidBadgeSubtitle": "Ingresa a la lista de espera y sé el primero en enterarte."
   },
   "about": {
-    "title": "Sobre Nós",
-    "technologies": "Tecnologias",
-    "team": "Equipe",
-    "careers": "Carreiras",
-    "press": "Imprensa",
-    "terms": "Termos de uso",
-    "privacy": "Privacidade",
-    "cookiePolicy": "Política de cookies"
-  },
-  "blog": {
-    "title": "Blog",
-    "noPosts": "Nenhum post encontrado",
-    "searchPlaceholder": "Buscar posts...",
-    "clearSearch": "Limpar busca",
-    "loadMore": "Carregar mais",
-    "loadMoreDescription": "Carregar mais posts",
-    "viewMore": "Ver más",
-    "viewLess": "Ver menos"
-  },
-  "download": {
-    "title": "Prueba SeeUs",
-    "subtitle": "Ahora sabes qu? es SeeUs, c?mo funciona y hacia d?nde va. La forma m?s r?pida de evaluarlo es abrirlo y navegar por tu cuenta.",
-    "cta": "Abrir SeeUs"
-  },
-  "credits": {
-    "title": "Créditos",
-    "description": "Veja o elenco e a equipe deste filme",
-    "cast": "Elenco",
-    "crew": "Equipe",
-    "no_credits": "Não há créditos disponíveis"
-  },
-  "movie": {
-    "media": {
-      "title": "Mídias",
-      "backdrops": "Backdrops",
-      "posters": "Posters",
-      "no_media": "Nenhuma mídia disponível"
-    },
-    "related": "Relacionados",
-    "official_site": "Sitio oficial",
-    "trailer": "Tráiler",
-    "trailer_unavailable": "Tráiler no disponible"
-  },
-  "tvShow": {
-    "watch_now": "Ver ahora",
-    "no_poster": "Sin póster disponible",
-    "no_synopsis": "Sin sinopsis disponible.",
-    "original_title": "Título original",
-    "popularity": "Popularidad",
-    "votes": "votos",
-    "synopsis": "Sinopsis",
-    "official_site": "Sitio oficial",
-    "seasons": "Temporadas",
-    "status": "Estado",
-    "trailer": "Tráiler",
-    "trailer_unavailable": "Tráiler no disponible",
-    "discussions_comments": {
-      "title": "Discusiones & Comentarios"
-    },
-    "discussions": "Discusiones",
-    "comments": "Comentarios",
-    "discussions_auth_required": "Por favor inicia sesión para participar en las discusiones",
-    "discussions_placeholder": "La funcionalidad de discusión estará disponible pronto.",
-    "watchlist": "Lista para ver",
-    "favorite": "Favorito",
-    "interest": "Interés",
-    "season": {
-      "title": "Temporada Actual",
-      "season": "Temporada",
-      "episodes": "Episodios",
-      "episode_count": "{count} episodios",
-      "air_date": "Fecha de emisión",
-      "overview": "Resumen",
-      "no_overview": "Sin resumen disponible.",
-      "loading": "Cargando temporada...",
-      "error": "Error al cargar temporada"
-    },
-    "media": {
-      "title": "Multimedia",
-      "posters": "Posters",
-      "backdrops": "Backdrops",
-      "no_media": "Sin multimedia disponible"
-    },
-    "related": {
-      "title": "Relacionados",
-      "no_related": "No se encontraron series relacionadas",
-      "prev": "Anterior",
-      "next": "Siguiente"
+    "title": "Sobre nosotros",
+    "sections": {
+      "mission": "Nuestra misión",
+      "vision": "Nuestra visión",
+      "values": "Nuestros valores",
+      "team": "Nuestro equipo",
+      "careers": "Carreiras",
+      "press": "Prensa",
+      "blog": "Blog",
+      "contact": "Contacto",
+      "faq": "Preguntas frecuentes",
+      "terms": "Términos y condiciones",
+      "privacy": "Política de privacidade",
+      "accessibility": "Accesibilidad",
+      "languages": "Idiomas: en, es, pt-BR"
     }
+  },
+  "footer": {
+    "logoAlt": "SeeUs",
+    "links": {
+      "home": "Inicio",
+      "movies": "Películas",
+      "tvShows": "Series",
+      "blog": "Blog",
+      "about": "Sobre nosotros",
+      "help": "Ayuda",
+      "terms": "Términos y condiciones",
+      "privacy": "Política de privacidade",
+      "contact": "Contacto"
+    },
+    "social": {
+      "twitter": "Twitter",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn",
+      "youtube": "YouTube"
+    },
+    "copyright": "© 2026 SeeUs. Todos los derechos reservados."
   }
 }
