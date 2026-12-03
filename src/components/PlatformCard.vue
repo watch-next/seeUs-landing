@@ -13,8 +13,8 @@
     <h3 class="platform-card__name">{{ name }}</h3>
     <p class="platform-card__description">{{ description }}</p>
     <a
-      v-if="downloadUrl"
-      :href="downloadUrl"
+      v-if="platformConfig.value?.availability === 'available' && platformConfig.value?.url"
+      :href="platformConfig.value.url"
       class="platform-card__btn btn-hover"
       :class="`platform-card__btn--${id}`"
       target="_blank"
@@ -26,7 +26,7 @@
       v-else
       class="platform-card__btn btn-hover"
       :class="`platform-card__btn--${id}`"
-      disabled
+      :disabled="platformConfig.value?.availability === 'comingSoon'"
     >
       {{ comingSoonLabel }}
     </button>
@@ -34,10 +34,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScrollReveal } from '@/composables/useScrollReveal'
-import { loadDownloadConfig } from '@/services/downloads'
+import { platforms } from '@/data/platforms'
 
 const { t } = useI18n()
 
@@ -48,18 +48,12 @@ const props = defineProps<{
   staggerIndex?: number
 }>()
 
-const { el: cardRef } = useScrollReveal()
-const downloadUrl = ref<string | null>(null)
-
-onMounted(async () => {
-  const config = await loadDownloadConfig()
-  const platformKey = props.id.toLowerCase() as keyof typeof config
-  downloadUrl.value = config[platformKey] || null
-
-  if (props.staggerIndex !== undefined && cardRef.value) {
-    (cardRef.value as HTMLElement).style.animationDelay = `${props.staggerIndex * 80}ms`
-  }
+// Find platform config from centralized data
+const platformConfig = computed(() => {
+  return platforms.find(p => p.id === props.id)
 })
+
+const { el: cardRef } = useScrollReveal()
 
 
 const iconSrc = computed(() => {
@@ -67,14 +61,17 @@ const iconSrc = computed(() => {
 })
 
 const buttonLabel = computed(() => {
-  const map: Record<string, string> = {
-    web: 'platforms.buttons.web',
-    windows: 'platforms.buttons.windows',
-    android: 'platforms.buttons.android',
-    macos: 'platforms.buttons.macos',
+  const config = platformConfig.value
+  if (config?.availability === 'available' && config?.url) {
+    const map: Record<string, string> = {
+      web: 'platforms.buttons.web',
+      windows: 'platforms.buttons.windows',
+      android: 'platforms.buttons.android',
+    }
+    const key = map[props.id]
+    return key ? t(key) : t('platforms.buttons.comingSoon')
   }
-  const key = map[props.id]
-  return key ? t(key) : t('platforms.buttons.comingSoon')
+  return t('platforms.buttons.comingSoon')
 })
 const comingSoonLabel = computed(() => t('platforms.buttons.comingSoon'))
 </script>
