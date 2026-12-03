@@ -65,6 +65,30 @@
     "androidBadge": "Próximamente para Android",
     "androidBadgeSubtitle": "Ingresa a la lista de espera y sé el primero en enterarte."
   },
+  "platforms": {
+    "title": "Disponible en Todas Partes",
+    "subtitle": "SeeUs llega a todos tus dispositivos. Empieza en uno, continúa en otro.",
+    "cards": {
+      "web": {
+        "name": "Web",
+        "description": "Accede a SeeUs desde cualquier navegador. Sin necesidad de descarga."
+      },
+      "windows": {
+        "name": "Windows",
+        "description": "Aplicación nativa para Windows con soporte offline completo e integración con la bandeja del sistema."
+      },
+      "android": {
+        "name": "Android",
+        "description": "Lleva tu lista de reproducción a cualquier lugar con la aplicación móvil para Android."
+      }
+    },
+    "buttons": {
+      "web": "Abrir en el navegador",
+      "windows": "Próximamente",
+      "android": "Descargar para Android",
+      "comingSoon": "Próximamente"
+    }
+  },
   "about": {
     "title": "Sobre nosotros",
     "sections": {
