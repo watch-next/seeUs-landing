@@ -14,7 +14,7 @@
         <p class="hero__subtitle">{{ hero.subtitle }}</p>
 
         <div class="hero__actions">
-          <a href="#premium" class="hero__cta hero__cta--primary glow-pulse btn-hover-smooth"
+          <a href="#platforms" class="hero__cta hero__cta--primary glow-pulse btn-hover-smooth"
             @click="trackEvent(trackHeroCta('features'))">
             {{ hero.ctaPrimary }}
           </a>
