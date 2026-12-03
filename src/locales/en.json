@@ -29,10 +29,10 @@
     "premium": "Premium"
   },
   "hero": {
-    "headline": "Your Universal Streaming Watchlist.\nTrack Movies & Series Everywhere.",
-    "subtitle": "Discover, track, and share movies and series across Netflix, Prime Video, Disney+, and more. The ultimate movie tracker and streaming guide—all in one place.",
+    "headline": "All your movies and TV shows in one place.",
+    "subtitle": "Discover what to watch, organize your lists, keep up with new releases, and share your experiences. All on one platform.",
     "ctaPrimary": "Get Started Free",
-    "ctaSecondary": "See Plans",
+    "ctaSecondary": "Explore features",
     "emailPlaceholder": "Enter your email",
     "submitBtn": "Join Now",
     "submittedLabel": "Joined",
