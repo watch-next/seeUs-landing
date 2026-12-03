@@ -27,13 +27,31 @@ export function trackAndDownload(
 }
 
 /**
+ * Resolves a download URL for a platform.
+ * Priority: VITE_DOWNLOAD_* env var > platforms.ts fallback URL.
+ * Missing platform entries resolve to undefined without throwing.
+ */
+export function resolveDownloadUrl(platformId: string): string | undefined {
+  const envKey = `VITE_DOWNLOAD_${platformId.toUpperCase()}` as
+    | 'VITE_DOWNLOAD_WEB'
+    | 'VITE_DOWNLOAD_ANDROID'
+    | 'VITE_DOWNLOAD_WINDOWS'
+    | 'VITE_DOWNLOAD_MACOS'
+  const envUrl = import.meta.env[envKey]
+  if (envUrl && envUrl.trim() !== '') {
+    return envUrl
+  }
+  return platforms.find((p) => p.id === platformId)?.url
+}
+
+/**
  * Loads Web and Android download URLs from the centralized platform configuration.
  * Returns the config shape expected by MoviePage.vue and TvShow.vue watch dialogs.
  * Missing platform entries resolve to undefined without throwing.
  */
 export async function loadDownloadConfig(): Promise<DownloadConfig> {
-  const web = platforms.find((p) => p.id === 'web')?.url
-  const android = platforms.find((p) => p.id === 'android')?.url
-
-  return { web, android }
+  return {
+    web: resolveDownloadUrl('web'),
+    android: resolveDownloadUrl('android'),
+  }
 }

@@ -163,5 +163,29 @@
       "youtube": "YouTube"
     },
     "copyright": "© 2026 SeeUs. Todos los derechos reservados."
+  },
+  "platforms": {
+    "title": "Disponible en Todos los Dispositivos",
+    "subtitle": "SeeUs llega a todos tus dispositivos. Comienza en uno, continúa en otro.",
+    "cards": {
+      "web": {
+        "name": "Web",
+        "description": "Accede a SeeUs desde cualquier navegador. No se requiere descarga."
+      },
+      "windows": {
+        "name": "Windows",
+        "description": "Aplicación nativa para Windows con soporte completo sin conexión y bandeja del sistema."
+      },
+      "android": {
+        "name": "Android",
+        "description": "Lleva tu lista de reproducción a cualquier parte con la aplicación móvil para Android."
+      }
+    },
+    "buttons": {
+      "web": "Abrir en el Navegador",
+      "windows": "Descargar para Windows",
+      "android": "Descargar para Android",
+      "comingSoon": "Próximamente"
+    }
   }
 }
