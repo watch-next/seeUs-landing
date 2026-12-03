@@ -65,6 +65,36 @@
     "androidBadge": "Próximamente para Android",
     "androidBadgeSubtitle": "Ingresa a la lista de espera y sé el primero en enterarte."
   },
+  "features": {
+    "title": "Funcionalidades Principales",
+    "subtitle": "Descubre todas las formas de organizar y disfrutar tu contenido",
+    "items": {
+      "discovery": {
+        "title": "Descubra inteligente",
+        "description": "Recomendaciones personalizadas"
+      },
+      "tracking": {
+        "title": "Seguimiento Unificado",
+        "description": "Sigue tu historial en los servicios compatibles"
+      },
+      "social": {
+        "title": "Lista Social",
+        "description": "Cree y comparta listas con amigos"
+      },
+      "calendar": {
+        "title": "Calendario de Lanzamientos",
+        "description": "Manténgase al tanto de estrenos"
+      },
+      "ratings": {
+        "title": "Calificaciones Inteligentes",
+        "description": "Compare calificaciones"
+      },
+      "offline": {
+        "title": "Modo Offline",
+        "description": "Acceso a su biblioteca sin internet"
+      }
+    }
+  },
   "about": {
     "title": "Sobre nosotros",
     "sections": {

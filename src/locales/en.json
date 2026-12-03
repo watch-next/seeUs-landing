@@ -46,27 +46,27 @@
     "items": {
       "discovery": {
         "title": "Smart Discovery",
-        "description": "Get personalized movie and series recommendations powered by your watch history and preferences."
+        "description": "Personalized recommendations"
       },
       "tracking": {
         "title": "Unified Tracking",
-        "description": "Track movies and TV series across Netflix, Prime Video, Disney+, Hulu, and all your streaming services."
+        "description": "Track your history across supported services"
       },
       "social": {
         "title": "Social Watchlist",
-        "description": "Create and share watchlists with friends. Build your ultimate movie queue together."
+        "description": "Create and share watchlists"
       },
       "calendar": {
         "title": "Release Calendar",
-        "description": "Never miss a premiere. Get alerts for new seasons, movie releases, and series premieres."
+        "description": "Stay up-to-date with releases"
       },
       "ratings": {
         "title": "Smart Ratings",
-        "description": "Compare scores from IMDb, Rotten Tomatoes, and Metacritic in one unified view."
+        "description": "Compare ratings"
       },
       "offline": {
         "title": "Offline Mode",
-        "description": "Browse your movie library and manage your watchlist even without an internet connection."
+        "description": "Browse your library offline"
       }
     }
   },
