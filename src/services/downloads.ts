@@ -1,4 +1,5 @@
 import { trackEvent, trackDownload } from './analytics'
+import { platforms } from '@/data/platforms'
 
 export interface DownloadConfig {
   web?: string
@@ -26,11 +27,13 @@ export function trackAndDownload(
 }
 
 /**
- * Loads the full download config from centralized platform data.
- * Returns empty config to indicate URLs should be sourced from platforms.ts.
+ * Loads Web and Android download URLs from the centralized platform configuration.
+ * Returns the config shape expected by MoviePage.vue and TvShow.vue watch dialogs.
+ * Missing platform entries resolve to undefined without throwing.
  */
 export async function loadDownloadConfig(): Promise<DownloadConfig> {
-  // Download URLs are now managed centrally in src/data/platforms.ts
-  // This returns empty config to force callers to use platform config directly
-  return {}
+  const web = platforms.find((p) => p.id === 'web')?.url
+  const android = platforms.find((p) => p.id === 'android')?.url
+
+  return { web, android }
 }
