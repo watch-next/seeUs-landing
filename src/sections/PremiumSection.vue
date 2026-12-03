@@ -10,6 +10,29 @@
           {{ feature }}
         </li>
       </ul>
+
+      <div class="premium__plans">
+        <div class="premium__plan premium__plan--monthly">
+          <h3 class="premium__plan-title">{{ t('premium.plans.monthly.title') }}</h3>
+          <div class="premium__plan-price">
+            <span class="premium__plan-amount">{{ t('premium.plans.monthly.price') }}</span>
+            <span class="premium__plan-period">{{ t('premium.plans.monthly.period') }}</span>
+          </div>
+          <p class="premium__plan-description">{{ t('premium.plans.monthly.description') }}</p>
+        </div>
+
+        <div class="premium__plan premium__plan--annual">
+          <span class="premium__plan-badge">{{ t('premium.plans.annual.badge') }}</span>
+          <h3 class="premium__plan-title">{{ t('premium.plans.annual.title') }}</h3>
+          <div class="premium__plan-price">
+            <span class="premium__plan-amount">{{ t('premium.plans.annual.price') }}</span>
+            <span class="premium__plan-period">{{ t('premium.plans.annual.period') }}</span>
+          </div>
+          <p class="premium__plan-description">{{ t('premium.plans.annual.description') }}</p>
+          <p class="premium__plan-savings">{{ t('premium.plans.annual.savings') }}</p>
+        </div>
+      </div>
+
       <button class="premium__cta" @click="handlePremiumCtaClick">{{ premiumSection.cta }}</button>
     </div>
 
@@ -153,6 +176,106 @@ const premiumSection = {
       &:hover {
         transform: none;
       }
+    }
+  }
+
+  &__plans {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+    margin-bottom: $space-12;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+    }
+
+    @media (min-width: 1024px) {
+      gap: $space-8;
+    }
+  }
+
+  &__plan {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: $space-6 $space-4;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    background: $color-surface;
+    flex: 1;
+
+    &:hover {
+      border-color: $color-primary;
+    }
+  }
+
+  &__plan--annual {
+    border-color: $color-primary;
+    background: linear-gradient(135deg, rgba($color-primary, 0.05) 0%, $color-surface 100%);
+  }
+
+  &__plan-badge {
+    display: inline-block;
+    font-size: $text-sm;
+    font-weight: $weight-bold;
+    color: $color-primary;
+    background: rgba($color-primary, 0.1);
+    padding: $space-1 $space-3;
+    border-radius: $radius-full;
+    margin-bottom: $space-3;
+    text-transform: uppercase;
+  }
+
+  &__plan-title {
+    font-size: $text-xl;
+    font-weight: $weight-bold;
+    color: $color-text;
+    margin: 0 0 $space-3 0;
+  }
+
+  &__plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: $space-1;
+    margin-bottom: $space-3;
+  }
+
+  &__plan-amount {
+    font-size: $text-2xl;
+    font-weight: $weight-extrabold;
+    color: $color-text;
+  }
+
+  &__plan-period {
+    font-size: $text-base;
+    color: $color-text-secondary;
+  }
+
+  &__plan-description {
+    font-size: $text-sm;
+    color: $color-text-secondary;
+    margin: 0 0 $space-4 0;
+  }
+
+  &__plan-savings {
+    font-size: $text-sm;
+    font-weight: $weight-semibold;
+    color: $color-primary;
+    margin: 0;
+  }
+
+  @media (min-width: 1024px) {
+    &__plan {
+      padding: $space-8 $space-6;
+    }
+
+    &__plan-title {
+      font-size: $text-2xl;
+    }
+
+    &__plan-amount {
+      font-size: $text-3xl;
     }
   }
 }

@@ -132,7 +132,7 @@
       },
       "premium": {
         "title": "Premium",
-        "price": "$9.90",
+        "price": "R$ 9,90",
         "period": "/month",
         "description": "Enjoy all SeeUs features without limitations.",
         "features": {
@@ -149,15 +149,20 @@
       "annual": {
         "badge": "Best savings",
         "title": "Premium Annual",
-        "price": "$99.90",
+        "price": "R$ 99,90",
         "period": "/year",
         "description": "All Premium benefits with a discount on annual billing.",
-        "savings": "Save $18.90 — that's $8.33/month.",
+        "savings": "Save R$ 18,90 — that's R$ 8,33/month.",
         "features": {
           "sameBenefits": "All Premium benefits"
         }
       },
-      "monthly": "Monthly",
+      "monthly": {
+        "title": "Monthly",
+        "price": "R$ 9,90",
+        "period": "/month",
+        "description": "Enjoy all SeeUs features without limitations."
+      },
       "yearly": "Yearly",
       "price999": "$9.99",
       "price9999": "$99.99",
