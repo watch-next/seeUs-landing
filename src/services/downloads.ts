@@ -1,4 +1,3 @@
-import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import { trackEvent, trackDownload } from './analytics'
 
 export interface DownloadConfig {
@@ -9,7 +8,10 @@ export interface DownloadConfig {
 }
 
 /**
- * Tracks a download event and returns the URL for the platform
+ * Tracks a download event for a platform.
+ * Note: Download URLs are now managed centrally in src/data/platforms.ts.
+ * This function tracks the event but does not return a URL —
+ * callers should use the platform config directly.
  */
 export function trackAndDownload(
   platform: 'windows' | 'android' | 'macos' | 'web',
@@ -18,67 +20,17 @@ export function trackAndDownload(
   // Track the download event
   trackEvent(trackDownload(platform, location))
 
-  // Return the appropriate URL from env vars (caller should use loadDownloadConfig for Supabase URLs)
-  const urls: Record<string, string | undefined> = {
-    web: import.meta.env.VITE_DOWNLOAD_WEB,
-    windows: import.meta.env.VITE_DOWNLOAD_WINDOWS,
-    android: import.meta.env.VITE_DOWNLOAD_ANDROID,
-    macos: import.meta.env.VITE_DOWNLOAD_MACOS,
-  }
-
-  return urls[platform]
+  // URLs are now managed centrally in platforms.ts —
+  // this function only tracks the event, URL handling is the caller's responsibility
+  return undefined
 }
 
 /**
- * Loads download URLs from Supabase configuration.
- * Falls back to environment variables if database is not configured.
+ * Loads the full download config from centralized platform data.
+ * Returns empty config to indicate URLs should be sourced from platforms.ts.
  */
 export async function loadDownloadConfig(): Promise<DownloadConfig> {
-  const isProduction = import.meta.env.PROD
-  const hasSupabaseUrl = !!import.meta.env.VITE_SUPABASE_URL
-  const hasSupabaseAnonKey = !!import.meta.env.VITE_SUPABASE_ANON_KEY
-  const isConfigured = hasSupabaseUrl && hasSupabaseAnonKey
-
-  // PRODUCTION: If Supabase not configured, skip database query entirely
-  if (isProduction && !isConfigured) {
-    return {
-      web: import.meta.env.VITE_DOWNLOAD_WEB,
-      windows: import.meta.env.VITE_DOWNLOAD_WINDOWS,
-      android: import.meta.env.VITE_DOWNLOAD_ANDROID,
-      macos: import.meta.env.VITE_DOWNLOAD_MACOS,
-    }
-  }
-
-  // DEV or configured: try Supabase
-  if (isConfigured) {
-    try {
-      const { data, error } = await supabase
-        .from('download_links')
-        .select('platform, url')
-        .eq('active', true)
-
-      if (error) throw error
-
-      const config: DownloadConfig = {}
-      data?.forEach((item: { platform: string; url: string }) => {
-        const platform = item.platform.toLowerCase()
-        if (platform === 'web') config.web = item.url
-        if (platform === 'windows') config.windows = item.url
-        if (platform === 'android') config.android = item.url
-        if (platform === 'macos') config.macos = item.url
-      })
-
-      return config
-    } catch {
-      // Silently fall back to env vars on error
-    }
-  }
-
-  // Fallback for dev without config or on error
-  return {
-    web: import.meta.env.VITE_DOWNLOAD_WEB,
-    windows: import.meta.env.VITE_DOWNLOAD_WINDOWS,
-    android: import.meta.env.VITE_DOWNLOAD_ANDROID,
-    macos: import.meta.env.VITE_DOWNLOAD_MACOS,
-  }
+  // Download URLs are now managed centrally in src/data/platforms.ts
+  // This returns empty config to force callers to use platform config directly
+  return {}
 }

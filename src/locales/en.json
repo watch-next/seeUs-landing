@@ -90,7 +90,7 @@
     "buttons": {
       "web": "Open in Browser",
       "windows": "Download for Windows",
-      "android": "Get it on Google Play",
+      "android": "Download for Android",
       "comingSoon": "Coming Soon"
     }
   },
