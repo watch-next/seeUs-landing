@@ -83,6 +83,35 @@
       "languages": "Idiomas: en, es, pt-BR"
     }
   },
+  "premium": {
+    "title": "Hazte Premium",
+    "subtitle": "Desbloquea funciones exclusivas y mejora tu experiencia de visualización.",
+    "features": {
+      "adFree": "Experiencia sin anuncios",
+      "analytics": "Análisis avanzados",
+      "support": "Soporte prioritario",
+      "earlyAccess": "Acceso anticipado a nuevas funciones"
+    },
+    "cta": "Haz Upgrade Ahora",
+    "plans": {
+      "title": "Elige tu plan",
+      "subtitle": "Todo lo que necesitas para organizar lo que quieres ver.",
+      "monthly": {
+        "title": "Mensual",
+        "price": "R$ 9,90",
+        "period": "/mes",
+        "description": "Disfruta de todas las funciones de SeeUs sin limitaciones."
+      },
+      "annual": {
+        "badge": "Mejor ahorro",
+        "title": "Anual",
+        "price": "R$ 99,90",
+        "period": "/año",
+        "description": "Todos los beneficios de Premium con un descuento en el pago anual.",
+        "savings": "Ahorre R$ 18,90 — equivale a R$ 8,33/mes."
+      }
+    }
+  },
   "footer": {
     "logoAlt": "SeeUs",
     "links": {

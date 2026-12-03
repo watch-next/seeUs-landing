@@ -157,7 +157,12 @@
           "sameBenefits": "Todos os benefícios do Premium"
         }
       },
-      "monthly": "Mensal",
+      "monthly": {
+        "title": "Mensal",
+        "price": "R$ 9,90",
+        "period": "/mês",
+        "description": "Aproveite todos os recursos do SeeUs sem limitações."
+      },
       "yearly": "Anual",
       "price999": "R$ 49,90",
       "price9999": "R$ 499,90",
