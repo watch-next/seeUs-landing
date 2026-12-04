@@ -42,21 +42,6 @@
       </div>
 
       <div class="footer__bottom">
-        <div class="footer__ad">
-          <a
-            href="https://beta.publishers.adsterra.com/referral/tauU4wz8nL"
-            class="footer__ad-link"
-            rel="nofollow"
-            aria-label="Adsterra"
-          >
-            <img
-              class="footer__ad-image"
-              src="/assets/banners/ADSTERRA+BANNER200x200_px.png"
-              alt="Adsterra"
-            />
-          </a>
-        </div>
-
         <p class="footer__copyright">
           &copy; {{ year }} SeeUs. All rights reserved.
         </p>
