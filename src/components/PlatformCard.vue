@@ -13,8 +13,8 @@
     <h3 class="platform-card__name">{{ name }}</h3>
     <p class="platform-card__description">{{ description }}</p>
     <a
-      v-if="platformConfig.value?.availability === 'available' && platformConfig.value?.url"
-      :href="platformConfig.value.url"
+      v-if="platformConfig?.availability === 'available' && platformConfig?.url"
+      :href="platformConfig.url"
       class="platform-card__btn btn-hover"
       :class="`platform-card__btn--${id}`"
       target="_blank"
@@ -26,7 +26,7 @@
       v-else
       class="platform-card__btn btn-hover"
       :class="`platform-card__btn--${id}`"
-      :disabled="platformConfig.value?.availability === 'comingSoon'"
+      :disabled="platformConfig?.availability === 'comingSoon'"
     >
       {{ comingSoonLabel }}
     </button>
